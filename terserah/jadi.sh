@@ -1,0 +1,3 @@
+# jadi.sh: PNG frames + SFX -> full quality MP4
+cd "$(dirname "$0")"; mkdir -p out; [ "$(ls frames/f????.png | wc -l)" = 3853 ] || { echo "frames: $(ls frames/f????.png | wc -l)"; exit 1; }
+ffmpeg -y -v error -stats -framerate 60 -i frames/f%04d.png -i work/sfx.wav -t 64.2167 -vf "scale=in_range=pc:out_range=tv:out_color_matrix=bt709:flags=lanczos+accurate_rnd+full_chroma_int,format=yuv420p" -c:v libx264 -preset ${PRE:-medium} -crf ${CRF:-8} -profile:v high -level 5.1 -g 60 -bf 2 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a aac -b:a 320k -ar 48000 -movflags +faststart "out/$1.mp4"

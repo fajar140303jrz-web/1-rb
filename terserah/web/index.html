@@ -1,0 +1,7 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"Segoe UI Black";src:url(fonts/hitam.woff2);font-weight:900}
+@font-face{font-family:"Bahnschrift";src:url(fonts/tebal.woff2);font-weight:700}
+html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>window.addEventListener('error',e=>{window.err=String(e.message)+' '+(e.filename||'')+':'+e.lineno;console.log('ERR '+e.message)});window.addEventListener('unhandledrejection',e=>{window.err=String(e.reason&&e.reason.stack||e.reason)});</script>
+<script type="module">await Promise.all([document.fonts.load('900 40px "Segoe UI Black"','RECEH'),document.fonts.load('700 40px "Bahnschrift"','RECEH')]);await import('./main.js');</script></body></html>

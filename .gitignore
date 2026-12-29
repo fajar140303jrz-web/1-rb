@@ -1,0 +1,17 @@
+# hasil render dan berkas kerja (bisa dibuat ulang)
+terserah/frames/
+terserah/stills/
+terserah/out/
+terserah/log/
+terserah/work/s?.txt
+terserah/work/*.wav
+terserah/work/*.raw
+*.mp4
+__pycache__/
+node_modules/
+# rekaman suara: jangan ikut ke repo publik
+*.mp3
+# rahasia
+.env*
+*.pem
+*.key
